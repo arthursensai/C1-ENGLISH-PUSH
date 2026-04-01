@@ -84,13 +84,43 @@
   .w2 .week-tip { border-color: #1D3D6B; }
   .w3 .week-tip { border-color: #8B3A2A; }
 
-  .reset-btn { display: block; margin: 2rem auto 0; background: none; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 8px 18px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+  .reset-btn { display: block; margin: 2rem auto 0; background: none; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 10px 22px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
   .reset-btn:hover { border-color: #8B3A2A; color: #8B3A2A; }
 
-  @media (max-width: 600px) {
-    header, main { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .days-grid { grid-template-columns: 1fr 1fr; }
-    h1 { font-size: 2rem; }
+  @media (max-width: 700px) {
+    header { padding: 1.75rem 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    main { padding: 0 1.25rem 5rem; }
+    h1 { font-size: 1.75rem; }
+    .header-sub { font-size: 13px; }
+    .stats-bar { gap: 1.25rem; margin-top: 1.25rem; padding-top: 1.25rem; }
+    .stat-num { font-size: 1.6rem; }
+    .progress-track { max-width: 100%; }
+
+    .week-section { margin-bottom: 2rem; }
+    .week-header { gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 0.6rem; }
+    .week-num { font-size: 1.3rem; }
+    .week-title { font-size: 10px; }
+    .week-badge { font-size: 10px; padding: 2px 8px; }
+
+    .days-grid { grid-template-columns: 1fr; gap: 8px; }
+
+    .day-card { border-radius: 12px; }
+    .day-top { padding: 1rem 1rem 0; }
+    .check-circle { width: 26px; height: 26px; flex-shrink: 0; }
+    .checkmark { width: 13px; height: 13px; }
+    .day-label { font-size: 11px; letter-spacing: 0.1em; }
+    .day-summary { padding: 0.55rem 1rem 0; font-size: 14px; line-height: 1.55; }
+    .day-summary:hover { text-decoration: none; }
+    .day-time { padding: 0.35rem 1rem 0; font-size: 11px; }
+    .expand-btn { margin: 0.75rem 1rem 1rem; font-size: 12px; padding: 0.4rem 0; min-height: 36px; }
+    .expand-icon { font-size: 12px; }
+
+    .day-instructions { padding: 1rem; }
+    .day-instructions li { font-size: 14px; line-height: 1.75; margin-bottom: 0.5rem; }
+    .day-instructions .itip { font-size: 13px; margin-top: 1rem; padding-top: 0.75rem; }
+
+    .week-tip { font-size: 13px; padding: 0.85rem 1rem; margin-top: 0.75rem; }
+    .reset-btn { padding: 12px 28px; font-size: 12px; margin-top: 1.5rem; margin-bottom: 1rem; }
   }
 </style>
 </head>
@@ -99,7 +129,7 @@
 <header>
   <div class="eyebrow">Speaking tracker &middot; C1 journey</div>
   <h1>21 Days to <em>Sound Like</em><br>You Mean It</h1>
-  <p class="header-sub">30 minutes a day. Professional English. No excuses.<br>Click the task to mark it done &mdash; click the arrow to see exactly what to do.</p>
+  <p class="header-sub">30 minutes a day. Professional English. No excuses.<br>Tap a task to mark it done &mdash; tap the arrow to see exactly what to do.</p>
   <div class="stats-bar">
     <div class="stat"><span class="stat-num" id="done-count">0</span><span class="stat-label">days done</span></div>
     <div class="stat"><span class="stat-num" id="left-count">21</span><span class="stat-label">days left</span></div>
