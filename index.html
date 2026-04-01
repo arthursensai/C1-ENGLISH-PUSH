@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21-Day Speaking Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --card: #FAFAF7;
+    --text: #1A1915;
+    --muted: #7A7670;
+    --border: #D4D0C8;
+    --accent1: #2A5C45;
+    --done-bg: #E8F0EB;
+    --done-text: #2A5C45;
+    --done-border: #B8D4BF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Geist', sans-serif; font-weight: 300; min-height: 100vh; }
+
+  header { padding: 3rem 2rem 2rem; max-width: 940px; margin: 0 auto; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.75rem; }
+  h1 { font-family: 'Instrument Serif', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; margin-bottom: 0.5rem; }
+  h1 em { font-style: italic; color: var(--muted); }
+  .header-sub { font-size: 14px; color: var(--muted); margin-top: 0.75rem; line-height: 1.6; }
+
+  .stats-bar { display: flex; gap: 2rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num { font-family: 'Instrument Serif', serif; font-size: 2rem; line-height: 1; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .progress-track { height: 3px; background: var(--border); border-radius: 2px; margin-top: 1rem; overflow: hidden; max-width: 400px; }
+  .progress-fill { height: 100%; background: var(--text); border-radius: 2px; transition: width 0.5s ease; }
+
+  main { max-width: 940px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .week-section { margin-bottom: 3rem; }
+  .week-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .week-num { font-family: 'Instrument Serif', serif; font-size: 1.6rem; }
+  .week-title { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .week-badge { margin-left: auto; font-size: 11px; font-family: 'DM Mono', monospace; padding: 3px 10px; border-radius: 20px; border: 1px solid; }
+  .w1 .week-badge { color: #2A5C45; border-color: #B8D4BF; background: #E8F0EB; }
+  .w2 .week-badge { color: #1D3D6B; border-color: #B0C4DC; background: #E5EDF5; }
+  .w3 .week-badge { color: #8B3A2A; border-color: #D4B8B0; background: #F0E5E2; }
+
+  .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+
+  .day-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s; }
+  .day-card:hover { border-color: #aaa; }
+  .day-card.done { background: var(--done-bg); border-color: var(--done-border); }
+
+  .day-top { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1rem 0; }
+  .day-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .day-card.done .day-label { color: var(--done-text); }
+
+  .check-circle { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; cursor: pointer; }
+  .check-circle:hover { border-color: var(--accent1); }
+  .day-card.done .check-circle { background: var(--accent1); border-color: var(--accent1); }
+  .checkmark { display: none; width: 10px; height: 10px; }
+  .day-card.done .checkmark { display: block; }
+
+  .day-summary { padding: 0.5rem 1rem 0; font-size: 13px; line-height: 1.5; color: var(--text); cursor: pointer; }
+  .day-summary:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .day-card.done .day-summary { color: var(--done-text); }
+  .day-time { padding: 0.4rem 1rem 0; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); line-height: 1.5; }
+
+  .expand-btn { display: flex; align-items: center; gap: 5px; margin: 0.65rem 1rem 0.8rem; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted); cursor: pointer; background: none; border: none; padding: 0; letter-spacing: 0.05em; }
+  .expand-btn:hover { color: var(--text); }
+  .expand-icon { font-size: 10px; transition: transform 0.2s; display: inline-block; line-height: 1; }
+  .expand-icon.open { transform: rotate(90deg); }
+
+  .day-instructions { display: none; border-top: 1px solid var(--border); padding: 0.9rem 1rem; }
+  .day-instructions.visible { display: block; }
+  .day-instructions ol { padding-left: 1.2rem; }
+  .day-instructions li { font-size: 13px; line-height: 1.7; color: var(--text); margin-bottom: 0.25rem; }
+  .day-instructions .itip { margin-top: 0.75rem; font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+
+  .sunday { opacity: 0.7; }
+
+  .week-tip { margin-top: 1rem; padding: 0.9rem 1.1rem; border-left: 2px solid var(--border); font-size: 13px; color: var(--muted); line-height: 1.6; border-radius: 0; }
+  .week-tip strong { color: var(--text); font-weight: 500; }
+  .w1 .week-tip { border-color: #2A5C45; }
+  .w2 .week-tip { border-color: #1D3D6B; }
+  .w3 .week-tip { border-color: #8B3A2A; }
+
+  .reset-btn { display: block; margin: 2rem auto 0; background: none; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 8px 18px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+  .reset-btn:hover { border-color: #8B3A2A; color: #8B3A2A; }
+
+  @media (max-width: 600px) {
+    header, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .days-grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Speaking tracker &middot; C1 journey</div>
+  <h1>21 Days to <em>Sound Like</em><br>You Mean It</h1>
+  <p class="header-sub">30 minutes a day. Professional English. No excuses.<br>Click the task to mark it done &mdash; click the arrow to see exactly what to do.</p>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num" id="done-count">0</span><span class="stat-label">days done</span></div>
+    <div class="stat"><span class="stat-num" id="left-count">21</span><span class="stat-label">days left</span></div>
+    <div class="stat"><span class="stat-num" id="streak-count">0</span><span class="stat-label">day streak</span></div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+</header>
+
+<main>
+  <section class="week-section w1">
+    <div class="week-header">
+      <span class="week-num">Week 1</span>
+      <span class="week-title">Foundation &mdash; Activate your voice</span>
+      <span class="week-badge">Days 1&ndash;7</span>
+    </div>
+    <div class="days-grid" id="week1"></div>
+    <div class="week-tip"><strong>Goal:</strong> Stop being afraid of your own voice in English. Quantity over quality this week. Press record, speak, repeat.</div>
+  </section>
+
+  <section class="week-section w2">
+    <div class="week-header">
+      <span class="week-num">Week 2</span>
+      <span class="week-title">Structure &mdash; Sound organized &amp; polished</span>
+      <span class="week-badge">Days 8&ndash;14</span>
+    </div>
+    <div class="days-grid" id="week2"></div>
+    <div class="week-tip"><strong>Goal:</strong> Every answer should have a clear beginning, middle, and end. Train your brain to structure on the fly.</div>
+  </section>
+
+  <section class="week-section w3">
+    <div class="week-header">
+      <span class="week-num">Week 3</span>
+      <span class="week-title">Pressure &mdash; Perform under stress</span>
+      <span class="week-badge">Days 15&ndash;21</span>
+    </div>
+    <div class="days-grid" id="week3"></div>
+    <div class="week-tip"><strong>Goal:</strong> Perform without freezing. Real speaking situations are never perfectly prepared &mdash; train for that.</div>
+  </section>
+
+  <button class="reset-btn" onclick="resetAll()">reset all progress</button>
+</main>
+
+<script>
+var plan = [
+  { week: 1, days: [
+    { day: "Monday", sunday: false,
+      task: "Record yourself introducing who you are professionally. No script.",
+      time: "5 min record \u00b7 10 min shadow a TED talk \u00b7 15 min re-record",
+      steps: ["Open your phone voice recorder (or any free app).", "Hit record and introduce yourself for 2 minutes: your name, your field, what you do, what you are good at. No notes. Just talk.", "Go to YouTube and find a 2-minute TED talk clip. Pick any speaker you like the sound of.", "Play one sentence, pause, repeat it out loud copying their exact rhythm and tone. Do this for 10 minutes.", "Record yourself introducing again. Try to sound more like the speaker you shadowed."],
+      tip: "Do not edit or re-do the first recording. The goal is to hear your raw starting point." },
+    { day: "Tuesday", sunday: false,
+      task: "Pick a topic you know well. Explain it out loud for 3 minutes straight.",
+      time: "3 min speak \u00b7 10 min shadow \u00b7 15 min repeat with new topic",
+      steps: ["Pick something you genuinely know: your job, a hobby, a city you lived in, anything.", "Set a 3-minute timer and talk about it. Do not stop. If you lose words, describe around them.", "Shadow a new TED clip for 10 minutes using the same sentence-by-sentence method.", "Pick a completely different topic and do another 3-minute talk. Notice if it got easier."],
+      tip: "The rule is: never stop talking. Hesitations are fine. Silence is what you are training against." },
+    { day: "Wednesday", sunday: false,
+      task: "Watch a 2-min TED clip. Immediately retell it out loud without notes.",
+      time: "10 min shadow \u00b7 20 min retell x2 rounds",
+      steps: ["Pick a short TED or TED-Ed clip (2 to 3 minutes). Watch it once all the way through.", "Put your phone face down. Now retell what you just heard as if explaining it to a friend. Aim for 2 full minutes.", "Watch the clip again. Notice what you missed or got wrong.", "Do a second retell immediately. Try to be more complete and more fluent this time."],
+      tip: "This exercise trains your brain to absorb and reproduce spoken English fast. That is exactly what fluency is." },
+    { day: "Thursday", sunday: false,
+      task: "Describe your job role and a recent challenge as if in a job interview.",
+      time: "30 min structured mock answer practice",
+      steps: ["Prepare answers out loud (not written) to these 3 questions: 1. Tell me about yourself. 2. What does your current role involve? 3. Describe a challenge you faced and how you handled it.", "For each answer, use the structure: make your Point, give a Reason, then give an Example. This is what educated speakers do naturally.", "Record yourself answering all three. Listen back.", "Do one more round. Focus on sounding calm and measured, not fast."],
+      tip: "Slow down by 20%. Educated speakers pause on purpose. It sounds confident, not uncertain." },
+    { day: "Friday", sunday: false,
+      task: "Debate yourself. Pick any topic and argue both sides aloud.",
+      time: "30 min \u00b7 5 min per argument \u00b7 switch sides 3x",
+      steps: ["Pick a topic: remote work vs office, social media is good or bad, should AI be regulated, anything.", "Set a 5-minute timer. Argue one side as convincingly as you can. Out loud, alone, no notes.", "Switch sides immediately. Argue the opposite for 5 minutes.", "Do 3 rounds total with the same or a different topic.", "Bonus: record the last round and listen back for vocabulary and fluency."],
+      tip: "This builds the ability to speak spontaneously on any topic, which is exactly what professional English requires." },
+    { day: "Saturday", sunday: false,
+      task: "Record a 2-min weekly reflection: what did you learn this week?",
+      time: "30 min \u00b7 listen back and note hesitation patterns",
+      steps: ["Record a 2-minute spoken summary of your week: what was hard, what improved, what surprised you.", "Listen to it fully without interrupting yourself.", "Write down 3 moments where you hesitated, lost words, or sounded unnatural.", "Spend the remaining time shadowing and deliberately practicing those specific weak spots.", "Save this recording. You will compare it to Week 3 Saturday."],
+      tip: "Identifying your own patterns is more valuable than any exercise. You are your own best coach now." },
+    { day: "Sunday", sunday: true,
+      task: "Rest or light shadowing only. Pick a speaker you enjoy and mimic for fun.",
+      time: "15 to 20 min optional",
+      steps: ["This is a recovery day. Do not pressure yourself.", "If you want to do something: pick a podcast, interview, or show you enjoy and shadow a few lines just for fun.", "The goal today is to keep English feeling enjoyable, not like homework."],
+      tip: "Consistency beats intensity. A light Sunday keeps you in the habit without burning out." }
+  ]},
+  { week: 2, days: [
+    { day: "Monday", sunday: false,
+      task: "Practice the point-reason-example structure on 3 random topics.",
+      time: "30 min \u00b7 10 min per topic",
+      steps: ["Choose any 3 topics: coffee, leadership, travel, technology, anything.", "For each topic, give a 2-minute spoken response using this exact structure: State your point. Give one reason. Give a concrete example from life or work.", "Record each response.", "Listen back and check: did you have all 3 parts? Did you stay on point?"],
+      tip: "This structure is what makes educated speakers sound organized. Use it until it becomes automatic." },
+    { day: "Tuesday", sunday: false,
+      task: "Deliver a 3-min presentation on a work topic. Time yourself strictly.",
+      time: "30 min with 2 full run-throughs",
+      steps: ["Pick something real from your work or field: a project, a process, a problem, a result.", "Prepare nothing written. Think for 2 minutes, then start the timer and present for exactly 3 minutes.", "Record it. Listen back: did you fill the time? Did you repeat yourself? Did you sound confident?", "Do a second run immediately, improving on what you noticed."],
+      tip: "Filling exactly 3 minutes is harder than it sounds. It forces you to develop ideas verbally, not just state them." },
+    { day: "Wednesday", sunday: false,
+      task: "Shadow a podcast host or news anchor. Focus on pause and rhythm, not words.",
+      time: "30 min \u00b7 same 1-min clip x10 times",
+      steps: ["Pick a 60-second clip from a BBC, NPR, or podcast host you find articulate. Good picks: BBC Global News, Huberman Lab intro, or any TED speaker.", "Play the clip. Then immediately repeat it back, copying the exact rhythm, pauses, and stress. Do not worry about getting every word right.", "Repeat this 10 times with the same clip.", "On the last 2 runs, close your eyes and focus purely on feeling the rhythm in your mouth."],
+      tip: "English rhythm is stress-timed. Some syllables are punched hard, others are swallowed. Getting this right is what makes you sound natural." },
+    { day: "Thursday", sunday: false,
+      task: "Explain a complex idea simply. Imagine your audience knows nothing.",
+      time: "30 min \u00b7 3 different topics",
+      steps: ["Pick 3 topics from your professional life or general knowledge that are genuinely complex.", "Explain each one for 2 minutes as if the listener is smart but has zero background in the topic.", "Avoid jargon. If you use a technical word, immediately explain it.", "Record yourself. Listen and ask: would a complete outsider understand this?"],
+      tip: "This is the most valued professional communication skill. If you can explain the complex simply, you will stand out in any room." },
+    { day: "Friday", sunday: false,
+      task: "Simulate a Q&A. Ask yourself hard questions after your 3-min talk. Answer live.",
+      time: "30 min",
+      steps: ["Give a 3-minute talk on any professional topic (no notes).", "Immediately switch roles: ask yourself 3 to 5 hard questions someone in an audience might ask. Say them out loud.", "Answer each question on the spot. No preparation. Aim for 60 to 90 seconds per answer.", "Record the whole thing: talk plus Q&A. Listen back for where you froze or lost confidence."],
+      tip: "The Q&A is where most speakers fall apart. Training it separately makes you unshakeable." },
+    { day: "Saturday", sunday: false,
+      task: "Record your best presentation yet. Compare it to Week 1 Saturday.",
+      time: "30 min",
+      steps: ["Prepare a 3-minute talk on a topic you care about. Give yourself 5 minutes to think, then record.", "Listen to this recording back-to-back with your Week 1 Saturday recording.", "Write down 3 specific improvements you hear.", "Do one final recording to end the week on a high note."],
+      tip: "Comparison is motivating. You will almost certainly surprise yourself." },
+    { day: "Sunday", sunday: true,
+      task: "Rest or light shadowing only.",
+      time: "15 to 20 min optional",
+      steps: ["Recovery day. Do not do structured practice.", "If you want something light: shadow a scene from a show or film you like. Make it enjoyable."],
+      tip: "You are halfway through. Rest is part of the plan." }
+  ]},
+  { week: 3, days: [
+    { day: "Monday", sunday: false,
+      task: "Speed drill: answer 10 random questions in 90 seconds each. No pausing.",
+      time: "30 min",
+      steps: ["Use these 10 questions: 1. What is leadership? 2. Describe your ideal work environment. 3. What is the biggest challenge in your industry? 4. If you could change one thing about your city, what would it be? 5. What skill do you wish you had? 6. Describe a moment you were proud of. 7. What does success mean to you? 8. How do you handle pressure? 9. What is a common misconception about your field? 10. Where do you want to be in 5 years?", "Set a 90-second timer for each. Start talking the moment the timer starts. Do not pause to think first.", "If you run out of things to say, circle back and expand on what you already said.", "Record all 10. Listen back to 3 of them."],
+      tip: "The goal is zero startup hesitation. Train your mouth to move before your brain is fully ready." },
+    { day: "Tuesday", sunday: false,
+      task: "Record a 5-min presentation on a topic you have never prepared. No notes.",
+      time: "30 min \u00b7 one full attempt only",
+      steps: ["Pick a topic you have never presented on before. Something outside your comfort zone.", "Give yourself exactly 3 minutes to think quietly (no notes, no phone).", "Start the recorder and present for 5 minutes. Do not stop the recording no matter what.", "Listen to the full recording. Note how you handled unexpected gaps. Did you recover well?"],
+      tip: "One full attempt only. No do-overs. That is the point. Real life never gives you a second take." },
+    { day: "Wednesday", sunday: false,
+      task: "Shadowing and mimic session. Copy intonation, emphasis, and pace exactly.",
+      time: "30 min \u00b7 focus on sounding natural not correct",
+      steps: ["Pick a 90-second clip from a speaker known for polished professional delivery. Suggestions: Simon Sinek, Brene Brown, any Talks at Google speaker.", "Shadow it 5 times sentence by sentence.", "Then shadow it 5 more times trying to match the full flow, not just individual lines.", "Finally, record yourself delivering the same content in your own words with the same energy and rhythm."],
+      tip: "You are not copying them. You are absorbing their speaking style and making it yours." },
+    { day: "Thursday", sunday: false,
+      task: "Prepare and deliver a mock boardroom update. 4 minutes, professional tone.",
+      time: "30 min with feedback from your recording",
+      steps: ["Imagine you are presenting a project update to senior management. Make up a realistic scenario from your field.", "Structure it as: situation (what is happening), key findings or results, challenges, and recommended next steps.", "Deliver it for exactly 4 minutes. Record it.", "Listen back and evaluate yourself on: clarity, confidence, pace, and whether you sounded like someone worth listening to."],
+      tip: "This is the format used in boardrooms, investor calls, and high-stakes meetings. If you can do this well, you can do anything." },
+    { day: "Friday", sunday: false,
+      task: "Impromptu speaking: set a 2-min timer, pick a random word, speak until it ends.",
+      time: "30 min \u00b7 8 to 10 rounds",
+      steps: ["Use a random word generator (search one online) or open any book to a random page and point at a word.", "Start the timer. Speak about that word for 2 full minutes. Connect it to anything: a memory, an idea, a professional concept.", "No stopping. If you exhaust the word, connect it to something else and keep going.", "Do 8 to 10 rounds. Push through the awkward ones."],
+      tip: "This is the ultimate fluency drill. It forces creative thinking and spontaneous sentence building simultaneously." },
+    { day: "Saturday", sunday: false,
+      task: "Final recording: same format as Week 1 Monday intro. Compare all three recordings.",
+      time: "30 min",
+      steps: ["Record yourself introducing who you are professionally. Same as Day 1. No script, no prep.", "Listen to it side by side with your Week 1 Monday and Week 2 Saturday recordings.", "The difference should be noticeable: more fluent, more confident, more natural rhythm.", "Write 3 sentences about what changed and what you still want to work on."],
+      tip: "This is your before-and-after moment. You earned it." },
+    { day: "Sunday", sunday: true,
+      task: "Rest. You just completed 21 days of speaking practice most people never attempt.",
+      time: "Celebrate.",
+      steps: ["Do absolutely nothing English-related today.", "You completed 21 days. That puts you in a very small group of people who actually follow through.", "Your speaking has improved. Keep the habit going in whatever form works for you."],
+      tip: "The plan ends. The habit does not have to." }
+  ]}
+];
+
+function getStorage() {
+  try { return JSON.parse(localStorage.getItem('speaking_plan_v2') || '{}'); }
+  catch(e) { return {}; }
+}
+function saveStorage(data) {
+  try { localStorage.setItem('speaking_plan_v2', JSON.stringify(data)); }
+  catch(e) {}
+}
+function getDayId(week, dayIdx) { return 'w' + week + '_d' + dayIdx; }
+
+function updateStats() {
+  var data = getStorage();
+  var done = 0;
+  for (var key in data) { if (data[key]) done++; }
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('left-count').textContent = 21 - done;
+  document.getElementById('progress-fill').style.width = Math.round((done / 21) * 100) + '%';
+  var streak = 0;
+  outer: for (var w = 1; w <= 3; w++) {
+    for (var d = 0; d < 7; d++) {
+      if (data[getDayId(w, d)]) { streak++; } else { break outer; }
+    }
+  }
+  document.getElementById('streak-count').textContent = streak;
+}
+
+function toggleDone(id, cardEl) {
+  var data = getStorage();
+  data[id] = !data[id];
+  saveStorage(data);
+  cardEl.classList.toggle('done', !!data[id]);
+  updateStats();
+}
+
+function toggleExpand(btnEl, panelEl) {
+  var icon = btnEl.querySelector('.expand-icon');
+  var isOpen = panelEl.classList.contains('visible');
+  if (isOpen) {
+    panelEl.classList.remove('visible');
+    icon.classList.remove('open');
+    btnEl.lastChild.nodeValue = ' How to do this';
+  } else {
+    panelEl.classList.add('visible');
+    icon.classList.add('open');
+    btnEl.lastChild.nodeValue = ' Hide instructions';
+  }
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  saveStorage({});
+  document.querySelectorAll('.day-card').forEach(function(c) { c.classList.remove('done'); });
+  updateStats();
+}
+
+function buildPlan() {
+  var data = getStorage();
+  plan.forEach(function(week) {
+    var container = document.getElementById('week' + week.week);
+    week.days.forEach(function(day, idx) {
+      var id = getDayId(week.week, idx);
+      var isDone = !!data[id];
+
+      var stepsHtml = '<ol>';
+      day.steps.forEach(function(s) { stepsHtml += '<li>' + s + '</li>'; });
+      stepsHtml += '</ol>';
+      if (day.tip) { stepsHtml += '<p class="itip">Tip: ' + day.tip + '</p>'; }
+
+      var card = document.createElement('div');
+      card.className = 'day-card' + (isDone ? ' done' : '') + (day.sunday ? ' sunday' : '');
+      card.innerHTML =
+        '<div class="day-top">' +
+          '<span class="day-label">' + day.day + '</span>' +
+          '<div class="check-circle">' +
+            '<svg class="checkmark" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<path d="M1.5 5L4 7.5L8.5 2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="day-summary">' + day.task + '</div>' +
+        '<div class="day-time">' + day.time + '</div>' +
+        '<button class="expand-btn"><span class="expand-icon">&#9658;</span> How to do this</button>' +
+        '<div class="day-instructions">' + stepsHtml + '</div>';
+
+      var checkCircle = card.querySelector('.check-circle');
+      var summary = card.querySelector('.day-summary');
+      var expandBtn = card.querySelector('.expand-btn');
+      var instructions = card.querySelector('.day-instructions');
+
+      checkCircle.addEventListener('click', function(e) { e.stopPropagation(); toggleDone(id, card); });
+      summary.addEventListener('click', function() { toggleDone(id, card); });
+      expandBtn.addEventListener('click', function(e) { e.stopPropagation(); toggleExpand(expandBtn, instructions); });
+
+      container.appendChild(card);
+    });
+  });
+  updateStats();
+}
+
+buildPlan();
+</script>
+</body>
+</html>
